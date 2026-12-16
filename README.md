@@ -51,3 +51,26 @@ This is a single-device gallery, not a cloud album or collaborative service. It 
 ## Maintainer
 
 Kastine Augak
+
+---
+
+## Project guide
+
+![Image Gallery — local archive mark](docs/image-gallery-mark.svg)
+
+A static, local-first photo library. It has no account, upload endpoint, or cloud synchronization.
+
+### Source-backed stack
+
+- `index.html` and `styles.css` provide the page structure and responsive presentation.
+- `app.js` is plain browser JavaScript; no framework, dependency manifest, or build step is present.
+- IndexedDB stores image `Blob`s and their filename, caption, and timestamp in the `kastine-image-gallery` database. Search matches filenames and captions.
+- Export/import uses a versioned JSON backup with data URLs containing the original image bytes.
+
+### Storage and privacy
+
+The collection belongs to the current browser profile on this device. Browser storage can be cleared, limited, or evicted; the app does not guarantee archival preservation. Keep an exported backup somewhere secure before changing browsers or devices. Backups contain the photos themselves.
+
+Use the run instructions and test checklist above to verify the browser's IndexedDB support and exercise restore before relying on a backup.
+
+No screenshot is included because the repository has no verified product screenshot.
